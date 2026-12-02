@@ -1,0 +1,33 @@
+# Build and IDE artifacts
+**/bin/
+**/obj/
+**/artifacts/
+**/publish/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.tmp
+*.temp
+*.nupkg
+*.snupkg
+TestResults/
+**/TestResults/
+*.log
+
+# Local coordination, backups and private configuration
+/trabajo/
+*.bak
+*.mdf
+*.ldf
+*.zip
+.env
+.env.*
+**/appsettings.Local.json
+**/appsettings.Development.json
+*.pfx
+*.pem
+*.key
+Thumbs.db
+.DS_Store

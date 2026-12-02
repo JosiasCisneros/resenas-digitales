@@ -1,0 +1,89 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ListaDetalleViewModel
+
+@{
+    var lista = Model.Detalle.Lista;
+    ViewData["Title"] = lista.Nombre;
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>@lista.Nombre</h1>
+            <a asp-action="Index">Volver a mis listas</a>
+        </div>
+
+        @if (TempData["ErrorLista"] is string mensaje)
+        {
+            <p class="alert alert-danger" role="alert">@mensaje</p>
+        }
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <form asp-action="Renombrar" asp-route-id="@lista.IdLista" method="post" class="form-card-premium mb-4">
+            <label asp-for="Nombre" class="form-label">Nombre de la lista</label>
+            <input asp-for="Nombre" maxlength="100" class="form-control premium-input" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+            <button type="submit" class="btn btn-primary btn-premium mt-3">Guardar nombre</button>
+        </form>
+
+        @if (!lista.Activa)
+        {
+            <p>Esta lista está inactiva.</p>
+        }
+        else if (Model.Disponibles.Count > 0)
+        {
+            <form asp-action="Agregar" asp-route-id="@lista.IdLista" method="post" class="form-card-premium mb-4">
+                <label for="idContenido" class="form-label">Contenido</label>
+                <select id="idContenido" name="idContenido" class="form-select premium-input" required>
+                    <option value="">Selecciona un contenido</option>
+                    @foreach (var opcion in Model.Disponibles)
+                    {
+                        <option value="@opcion.Id">@opcion.Nombre</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary btn-premium mt-3">Agregar contenido</button>
+            </form>
+        }
+        else
+        {
+            <p>No hay más contenidos disponibles para agregar.</p>
+        }
+
+        <div class="info-card-premium mb-4">
+            <h2>Contenido guardado</h2>
+            @if (Model.Detalle.Entradas.Count == 0)
+            {
+                <p>Esta lista está vacía.</p>
+            }
+            else
+            {
+                <ul class="saved-content" role="list">
+                    @foreach (var entrada in Model.Detalle.Entradas)
+                    {
+                        <li class="saved-content-row">
+                            @if (entrada.Disponible)
+                            {
+                                <a class="saved-content-title" asp-controller="Catalogo" asp-action="Detalle" asp-route-id="@entrada.IdContenido">@entrada.Titulo</a>
+                            }
+                            else
+                            {
+                                <span class="saved-content-title">@entrada.Titulo (no disponible)</span>
+                            }
+                            <form asp-action="Quitar" asp-route-id="@lista.IdLista" method="post">
+                                <input type="hidden" name="idDetalle" value="@entrada.IdDetalle" />
+                                <button type="submit" class="btn btn-outline-light" aria-label="Quitar @entrada.Titulo">Quitar</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <form asp-action="Eliminar" asp-route-id="@lista.IdLista" method="post">
+            <button type="submit" class="btn btn-outline-danger">Eliminar lista</button>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

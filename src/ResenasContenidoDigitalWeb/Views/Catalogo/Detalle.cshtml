@@ -1,0 +1,47 @@
+@model ResenasContenidoDigitalWeb.Models.FichaContenido
+
+@{ ViewData["Title"] = Model.Contenido.Titulo; }
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>@Model.Contenido.Titulo</h1>
+            <a asp-action="Index">Volver al catálogo</a>
+        </div>
+        <div class="info-card-premium mb-4">
+            <p>@Model.Contenido.Descripcion</p>
+            <dl>
+                <dt>Tipo</dt><dd>@Model.Contenido.Tipo</dd>
+                <dt>Clasificación</dt><dd>@Model.Contenido.Clasificacion</dd>
+                @if (!string.IsNullOrEmpty(Model.Contenido.Generos))
+                {
+                    <dt>Géneros</dt><dd>@Model.Contenido.Generos</dd>
+                }
+                <dt>Fecha de lanzamiento</dt><dd>@Model.Contenido.FechaLanzamiento.ToString("d")</dd>
+                @if (Model.Contenido.DuracionMinutos is int minutos)
+                {
+                    <dt>Duración</dt><dd>@minutos minutos</dd>
+                }
+                <dt>Promedio</dt><dd>@(Model.Contenido.Promedio == 0 ? "Sin reseñas" : Model.Contenido.Promedio.ToString("0.00"))</dd>
+            </dl>
+        </div>
+        <div class="info-card-premium">
+            <h2>Reseñas</h2>
+            @if (Model.Resenas.Count == 0)
+            {
+                <p>Sin reseñas</p>
+            }
+            else
+            {
+                @foreach (var resena in Model.Resenas)
+                {
+                    <article class="mb-3">
+                        <h3>@resena.Autor</h3>
+                        <p>@resena.Calificacion / 10 · @resena.Fecha.ToString("d")</p>
+                        <p>@resena.Comentario</p>
+                    </article>
+                }
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="form-card-premium">
+                    <h1>Iniciar sesión</h1>
+
+                    @if (TempData["SuccessMessage"] is string mensaje)
+                    {
+                        <p class="alert alert-success" role="status">@mensaje</p>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input asp-for="ReturnUrl" type="hidden" />
+                        <div class="mb-3">
+                            <label asp-for="CorreoElectronico" class="form-label"></label>
+                            <input asp-for="CorreoElectronico" class="form-control premium-input" autocomplete="username" maxlength="120" />
+                            <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Contrasena" class="form-label"></label>
+                            <div class="password-field">
+                                <input asp-for="Contrasena" class="form-control premium-input" autocomplete="current-password" maxlength="128" />
+                                <partial name="_PasswordToggle" />
+                            </div>
+                            <span asp-validation-for="Contrasena" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-premium">Iniciar sesión</button>
+                        <a asp-action="Create" class="ms-2">Crear cuenta</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

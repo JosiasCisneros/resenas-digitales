@@ -1,0 +1,42 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ListasIndexViewModel
+
+@{ ViewData["Title"] = "Mis listas"; }
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header"><h1>Mis listas</h1></div>
+
+        <form asp-action="Crear" method="post" class="form-card-premium mb-4">
+            <label asp-for="Nombre" class="form-label">Nombre de la lista</label>
+            <input asp-for="Nombre" maxlength="100" class="form-control premium-input" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+            <button type="submit" class="btn btn-primary btn-premium mt-3">Crear lista</button>
+        </form>
+
+        <div class="info-card-premium">
+            @if (Model.Listas.Count == 0)
+            {
+                <p>Aún no tienes listas.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var lista in Model.Listas)
+                    {
+                        <li>
+                            <a asp-action="Detalle" asp-route-id="@lista.IdLista">@lista.Nombre</a>
+                            @if (!lista.Activa)
+                            {
+                                <span>(inactiva)</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

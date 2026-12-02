@@ -1,0 +1,12 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ResenaInputViewModel
+
+<div class="mb-4">
+    <label asp-for="Calificacion" class="form-label premium-label"></label>
+    <input asp-for="Calificacion" type="number" min="1" max="10" step="1" class="form-control premium-input" />
+    <span asp-validation-for="Calificacion" class="text-danger small"></span>
+</div>
+<div class="mb-4">
+    <label asp-for="Comentario" class="form-label premium-label"></label>
+    <textarea asp-for="Comentario" maxlength="500" class="form-control premium-input premium-textarea"></textarea>
+    <span asp-validation-for="Comentario" class="text-danger small"></span>
+</div>

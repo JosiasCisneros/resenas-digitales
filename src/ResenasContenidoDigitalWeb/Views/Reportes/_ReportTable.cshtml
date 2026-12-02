@@ -1,0 +1,32 @@
+@model (List<string> Columnas, List<Dictionary<string, string>> Filas)
+
+@if (Model.Columnas.Any() && Model.Filas.Any())
+{
+    <div class="table-responsive premium-table-wrapper">
+        <table class="table premium-table align-middle mb-0">
+            <thead>
+                <tr>
+                    @foreach (var columna in Model.Columnas)
+                    {
+                        <th>@columna</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var fila in Model.Filas)
+                {
+                    <tr>
+                        @foreach (var columna in Model.Columnas)
+                        {
+                            <td>@fila[columna]</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="info-note mb-0">No hay datos disponibles para esta vista en este momento.</p>
+}

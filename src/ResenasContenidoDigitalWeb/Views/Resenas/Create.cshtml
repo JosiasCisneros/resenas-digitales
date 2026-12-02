@@ -1,0 +1,53 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ResenaCreateViewModel
+
+@{
+    ViewData["Title"] = "Registrar reseña";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header text-center mx-auto">
+            <h1>Registrar nueva reseña</h1>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="form-card-premium form-card-centered">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    @if (Model.Contenidos.Count > 0)
+                    {
+                        <form asp-action="Create" method="post">
+                            <div class="mb-4">
+                                <label asp-for="IdContenido" class="form-label premium-label"></label>
+                                <select asp-for="IdContenido" asp-items="Model.Contenidos" class="form-select premium-input premium-select">
+                                    <option value="">Selecciona un contenido</option>
+                                </select>
+                                <span asp-validation-for="IdContenido" class="text-danger small"></span>
+                            </div>
+
+                            <partial name="_CamposResena" model="Model" />
+
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <button type="submit" class="btn btn-primary btn-premium">Registrar reseña</button>
+                                <a asp-action="Index" class="btn btn-outline-light btn-ghost">Mis reseñas</a>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        @if (!Model.CargaFallida)
+                        {
+                            <p>No hay contenidos disponibles para reseñar.</p>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-light btn-ghost">Mis reseñas</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

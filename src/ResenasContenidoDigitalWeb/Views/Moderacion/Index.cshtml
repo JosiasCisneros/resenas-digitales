@@ -1,0 +1,45 @@
+@model IReadOnlyList<ResenasContenidoDigitalWeb.Models.ResenaModerable>
+
+@{ ViewData["Title"] = "Administrar reseñas"; }
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>Administrar reseñas</h1>
+        </div>
+        <div class="info-card-premium table-responsive">
+            <table class="table premium-table align-middle">
+                <thead>
+                    <tr><th scope="col">Contenido</th><th scope="col">Autor</th><th scope="col">Calificación</th><th scope="col">Comentario</th><th scope="col">Visibilidad</th><th scope="col">Acciones</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var resena in Model)
+                    {
+                        <tr>
+                            <td>
+                                @resena.Titulo
+                                @if (!resena.ContenidoActivo)
+                                {
+                                    <span> (inactivo)</span>
+                                }
+                            </td>
+                            <td>@resena.Autor</td>
+                            <td>@resena.Calificacion</td>
+                            <td class="comment-cell">@resena.Comentario</td>
+                            <td>@(resena.Visible ? "Visible" : "Oculta")</td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <form asp-action="Visibilidad" asp-route-id="@resena.IdResena" method="post">
+                                        <button name="visible" value="@(resena.Visible ? "false" : "true")" class="btn btn-outline-light" type="submit">
+                                            @(resena.Visible ? "Ocultar" : "Restaurar")
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

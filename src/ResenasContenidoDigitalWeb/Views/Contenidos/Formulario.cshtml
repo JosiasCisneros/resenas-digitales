@@ -1,0 +1,81 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ContenidoCreateViewModel
+
+@{
+    var generosSeleccionados = Model.GenerosSeleccionados.Select(id => id.ToString()).ToHashSet();
+    var accion = Model.IdContenido.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = Model.IdContenido.HasValue ? "Editar contenido" : "Registrar contenido";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header text-center mx-auto"><h1>@ViewData["Title"]</h1></div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="form-card-premium form-card-centered">
+                    <form asp-action="@accion" asp-route-id="@Model.IdContenido" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="Titulo"></label>
+                                <input asp-for="Titulo" maxlength="150" class="form-control premium-input" />
+                                <span asp-validation-for="Titulo" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Descripcion"></label>
+                                <textarea asp-for="Descripcion" maxlength="500" class="form-control premium-input"></textarea>
+                                <span asp-validation-for="Descripcion" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FechaLanzamiento"></label>
+                                <input asp-for="FechaLanzamiento" class="form-control premium-input" />
+                                <span asp-validation-for="FechaLanzamiento" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DuracionMinutos"></label>
+                                <input asp-for="DuracionMinutos" min="1" class="form-control premium-input" />
+                                <span asp-validation-for="DuracionMinutos" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="IdTipoContenido"></label>
+                                <select asp-for="IdTipoContenido" asp-items="Model.TiposContenido" class="form-select premium-input">
+                                    <option value="">Selecciona un tipo</option>
+                                </select>
+                                <span asp-validation-for="IdTipoContenido" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="IdClasificacion"></label>
+                                <select asp-for="IdClasificacion" asp-items="Model.Clasificaciones" class="form-select premium-input">
+                                    <option value="">Selecciona una clasificación</option>
+                                </select>
+                                <span asp-validation-for="IdClasificacion" class="text-danger"></span>
+                            </div>
+                            <fieldset class="col-12">
+                                <legend class="genre-legend">Géneros</legend>
+                                <div class="genre-options">
+                                    @foreach (var genero in Model.Generos)
+                                    {
+                                        var idGenero = $"genero-{genero.Value}";
+                                        <label class="genre-option" for="@idGenero">
+                                            <input type="checkbox" id="@idGenero" name="GenerosSeleccionados"
+                                                   value="@genero.Value" checked="@generosSeleccionados.Contains(genero.Value!)" />
+                                            <span>@genero.Text</span>
+                                        </label>
+                                    }
+                                </div>
+                                <span asp-validation-for="GenerosSeleccionados" class="text-danger"></span>
+                            </fieldset>
+                        </div>
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary btn-premium">Guardar</button>
+                            <a asp-action="Index" class="btn btn-outline-light btn-ghost">Volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

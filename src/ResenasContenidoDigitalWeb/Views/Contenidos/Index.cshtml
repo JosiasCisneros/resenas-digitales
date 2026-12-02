@@ -1,0 +1,40 @@
+@model IReadOnlyList<ResenasContenidoDigitalWeb.Models.ContenidoAdministrable>
+
+@{ ViewData["Title"] = "Administrar contenido"; }
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header admin-content-header">
+            <h1>Administrar contenido</h1>
+            <a asp-action="Create" class="btn btn-primary btn-premium">Registrar contenido</a>
+        </div>
+        <div class="info-card-premium">
+            @if (TempData["SuccessMessage"] is string mensaje)
+            {
+                <p role="status">@mensaje</p>
+            }
+            <table class="table premium-table align-middle">
+                <thead><tr><th scope="col">Título</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+                <tbody>
+                    @foreach (var contenido in Model)
+                    {
+                        <tr>
+                            <td>@contenido.Titulo</td>
+                            <td>@(contenido.Activo ? "Activo" : "Inactivo")</td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <a asp-action="Edit" asp-route-id="@contenido.IdContenido">Editar</a>
+                                    <form asp-action="Estado" asp-route-id="@contenido.IdContenido" method="post">
+                                        <button name="activo" value="@(contenido.Activo ? "false" : "true")" class="btn btn-outline-light" type="submit">
+                                            @(contenido.Activo ? "Desactivar" : "Reactivar")
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

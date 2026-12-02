@@ -1,0 +1,73 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.CatalogoViewModel
+
+@{ ViewData["Title"] = "Catálogo"; }
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header"><h1>Catálogo</h1></div>
+        <form asp-action="Index" method="get" class="form-card-premium mb-4">
+            <div class="row g-3">
+                <div class="col-md">
+                    <label for="titulo">Título</label>
+                    <input id="titulo" name="titulo" type="search" value="@Model.Filtro.Titulo" maxlength="150" class="form-control premium-input" />
+                </div>
+                <div class="col-md">
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" name="tipo" class="form-select premium-input">
+                        <option value="">Todos</option>
+                        @foreach (var tipo in Model.Opciones.Tipos)
+                        {
+                            <option value="@tipo.Id" selected="@(tipo.Id == Model.Filtro.Tipo ? "selected" : null)">@tipo.Nombre</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md">
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero" class="form-select premium-input">
+                        <option value="">Todos</option>
+                        @foreach (var genero in Model.Opciones.Generos)
+                        {
+                            <option value="@genero.Id" selected="@(genero.Id == Model.Filtro.Genero ? "selected" : null)">@genero.Nombre</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-auto align-self-end">
+                    <button type="submit" class="btn btn-primary btn-premium">Buscar</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="info-card-premium">
+            @if (Model.Contenidos.Count == 0)
+            {
+                <p>No se encontraron contenidos.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var contenido in Model.Contenidos)
+                    {
+                        <li>
+                            <a asp-action="Detalle" asp-route-id="@contenido.IdContenido">@contenido.Titulo</a>
+                            <span> · @contenido.Tipo · @(contenido.Promedio == 0 ? "Sin reseñas" : contenido.Promedio.ToString("0.00"))</span>
+                        </li>
+                    }
+                </ul>
+            }
+
+            <nav aria-label="Páginas del catálogo" class="d-flex gap-3">
+                @if (Model.Filtro.Pagina > 1)
+                {
+                    <a asp-action="Index" asp-route-pagina="@(Model.Filtro.Pagina - 1)" asp-route-titulo="@Model.Filtro.Titulo"
+                       asp-route-tipo="@Model.Filtro.Tipo" asp-route-genero="@Model.Filtro.Genero">Anterior</a>
+                }
+                <span>Página @Model.Filtro.Pagina</span>
+                @if (Model.HaySiguiente)
+                {
+                    <a asp-action="Index" asp-route-pagina="@(Model.Filtro.Pagina + 1)" asp-route-titulo="@Model.Filtro.Titulo"
+                       asp-route-tipo="@Model.Filtro.Tipo" asp-route-genero="@Model.Filtro.Genero">Siguiente</a>
+                }
+            </nav>
+        </div>
+    </div>
+</section>

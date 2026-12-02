@@ -1,0 +1,101 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.BitacorasDashboardViewModel
+
+@{
+    ViewData["Title"] = "Bitácoras del sistema";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>Bitácoras del sistema</h1>
+            <p>
+                Esta página muestra los registros de cambios de reseñas y contenido
+                para facilitar el seguimiento de la información del sistema.
+            </p>
+        </div>
+
+        <div class="report-grid">
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Bitácora de reseñas</h2>
+                </div>
+
+                @if (Model.BitacoraResena.Any())
+                {
+                    <div class="table-responsive premium-table-wrapper">
+                        <table class="table premium-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>IdReseña</th>
+                                    <th>Acción</th>
+                                    <th>FechaAcción</th>
+                                    <th>UsuarioSistema</th>
+                                    <th>ValorAnterior</th>
+                                    <th>ValorNuevo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.BitacoraResena)
+                                {
+                                    <tr>
+                                        <td>@item.IdReferencia</td>
+                                        <td>@item.Accion</td>
+                                        <td>@item.FechaAccion</td>
+                                        <td>@item.UsuarioSistema</td>
+                                        <td class="comment-cell">@item.ValorAnterior</td>
+                                        <td class="comment-cell">@item.ValorNuevo</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="info-note mb-0">No hay registros disponibles en la bitácora de reseñas.</p>
+                }
+            </section>
+
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Bitácora de contenido</h2>
+                </div>
+
+                @if (Model.BitacoraContenido.Any())
+                {
+                    <div class="table-responsive premium-table-wrapper">
+                        <table class="table premium-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>IdContenido</th>
+                                    <th>Acción</th>
+                                    <th>FechaAcción</th>
+                                    <th>UsuarioSistema</th>
+                                    <th>ValorAnterior</th>
+                                    <th>ValorNuevo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.BitacoraContenido)
+                                {
+                                    <tr>
+                                        <td>@item.IdReferencia</td>
+                                        <td>@item.Accion</td>
+                                        <td>@item.FechaAccion</td>
+                                        <td>@item.UsuarioSistema</td>
+                                        <td class="comment-cell">@item.ValorAnterior</td>
+                                        <td class="comment-cell">@item.ValorNuevo</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="info-note mb-0">No hay registros disponibles en la bitácora de contenido.</p>
+                }
+            </section>
+        </div>
+    </div>
+</section>

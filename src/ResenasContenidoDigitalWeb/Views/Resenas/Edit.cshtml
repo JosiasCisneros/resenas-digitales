@@ -1,0 +1,30 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ResenaEditViewModel
+
+@{
+    ViewData["Title"] = "Editar reseña";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>Editar reseña</h1>
+            <p>@Model.Titulo</p>
+        </div>
+        <div class="form-card-premium">
+            @if (!Model.ContenidoActivo)
+            {
+                <p>Este contenido está inactivo. Puedes editar tu reseña existente.</p>
+            }
+            <form asp-action="Edit" asp-route-id="@Model.IdResena" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <partial name="_CamposResena" model="Model" />
+                <button type="submit" class="btn btn-primary btn-premium">Guardar cambios</button>
+                <a asp-action="Index" class="btn btn-outline-light btn-ghost">Mis reseñas</a>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

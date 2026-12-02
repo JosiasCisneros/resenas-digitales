@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Inicio";
+    var administrador = User.IsInRole(ResenasContenidoDigitalWeb.Models.Cuenta.RolAdministrador);
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-surface">
+            <div class="hero-copy">
+                <h1>Plataforma para gestionar reseñas de contenido digital.</h1>
+                <p class="hero-text">
+                    Explora películas, series, anime y videojuegos. Comparte tus reseñas y organiza tus contenidos favoritos en listas personales.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#modulos" class="btn btn-primary btn-premium">
+                        <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+                        <span>@(administrador ? "Explorar módulos" : "Explorar catálogo")</span>
+                    </a>
+                    @if (administrador)
+                    {
+                        <a asp-controller="Reportes" asp-action="Index" class="btn btn-outline-light btn-ghost">
+                            <i class="bi bi-bar-chart-fill" aria-hidden="true"></i>
+                            <span>Ver reportes</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="modules-section" id="modulos">
+    <div class="container @(administrador ? null : "catalog-entry")">
+        <div class="section-heading">
+            <h2>@(administrador ? "Módulos del sistema" : "Explora el catálogo")</h2>
+        </div>
+
+        <div class="module-grid">
+            @if (administrador)
+            {
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true"><i class="bi bi-collection-play-fill"></i></div>
+                    <h3>Contenido</h3>
+                    <p>Gestión visual para registrar contenido digital.</p>
+                    <a asp-controller="Contenidos" asp-action="Index" class="feature-link">Abrir módulo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            }
+
+            <article class="feature-card">
+                <div class="feature-icon" aria-hidden="true"><i class="bi bi-chat-square-text-fill"></i></div>
+                <h3>Reseñas</h3>
+                <p>Registro y consulta de opiniones sobre contenido digital.</p>
+                <a asp-controller="Catalogo" asp-action="Index" class="feature-link">Consultar <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
+
+            @if (administrador)
+            {
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true"><i class="bi bi-bar-chart-fill"></i></div>
+                    <h3>Vistas de negocio</h3>
+                    <p>Dashboard con reportes estratégicos y métricas del sistema.</p>
+                    <a asp-controller="Reportes" asp-action="Index" class="feature-link">Abrir dashboard <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            }
+        </div>
+    </div>
+</section>

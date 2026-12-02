@@ -1,0 +1,55 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.ReportesDashboardViewModel
+
+@{
+    ViewData["Title"] = "Reportes de negocio";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="module-header">
+            <h1>Consultas sobre vistas del sistema</h1>
+            <p>
+                Visualiza información estratégica del sistema a través de reportes claros,
+                organizados y fáciles de presentar.
+            </p>
+        </div>
+
+        <div class="report-grid">
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Contenidos mejor calificados</h2>
+                    <p>Incluye contenido inactivo. El promedio solo cuenta reseñas visibles.</p>
+                </div>
+
+                @await Html.PartialAsync("_ReportTable", (Model.ColumnasContenidosMejorCalificados, Model.ContenidosMejorCalificados))
+            </section>
+
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Cantidad de reseñas por contenido</h2>
+                    <p>Incluye reseñas ocultas y contenido inactivo.</p>
+                </div>
+
+                @await Html.PartialAsync("_ReportTable", (Model.ColumnasCantidadResenasPorContenido, Model.CantidadResenasPorContenido))
+            </section>
+
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Usuarios más activos</h2>
+                    <p>Incluye cuentas inactivas y todas las reseñas, incluso las ocultas o de contenido inactivo.</p>
+                </div>
+
+                @await Html.PartialAsync("_ReportTable", (Model.ColumnasUsuariosMasActivos, Model.UsuariosMasActivos))
+            </section>
+
+            <section class="report-card">
+                <div class="report-card-header">
+                    <h2>Contenidos por género</h2>
+                    <p>Incluye contenido inactivo.</p>
+                </div>
+
+                @await Html.PartialAsync("_ReportTable", (Model.ColumnasContenidosPorGenero, Model.ContenidosPorGenero))
+            </section>
+        </div>
+    </div>
+</section>

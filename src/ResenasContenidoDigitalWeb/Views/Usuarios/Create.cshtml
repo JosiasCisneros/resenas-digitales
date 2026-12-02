@@ -1,0 +1,45 @@
+@model ResenasContenidoDigitalWeb.Models.ViewModels.UsuarioCreateViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<section class="module-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="form-card-premium">
+                    <h1>Crear cuenta</h1>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="NombreUsuario" class="form-label"></label>
+                            <input asp-for="NombreUsuario" class="form-control premium-input" autocomplete="nickname" maxlength="100" />
+                            <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="CorreoElectronico" class="form-label"></label>
+                            <input asp-for="CorreoElectronico" class="form-control premium-input" autocomplete="username" maxlength="120" />
+                            <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Contrasena" class="form-label"></label>
+                            <div class="password-field">
+                                <input asp-for="Contrasena" class="form-control premium-input" autocomplete="new-password" maxlength="128" />
+                                <partial name="_PasswordToggle" />
+                            </div>
+                            <span asp-validation-for="Contrasena" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-premium">Crear cuenta</button>
+                        <a asp-action="Login" class="ms-2">Iniciar sesión</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
